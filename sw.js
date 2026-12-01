@@ -1,4 +1,4 @@
-const C='atossan-v232';
+const C='atossan-v233';
 const ASSETS=['./','./index.html','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./logo-horizontal.webp','./logo-vertical.webp','./logo-apresentacao.webp'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(C);await c.addAll(ASSETS.map(x=>new Request(x,{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('atossan-')&&k!==C)await caches.delete(k);await self.clients.claim()})()));
