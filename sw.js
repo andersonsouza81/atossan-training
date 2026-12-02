@@ -1,5 +1,7 @@
-const C='atossan-v248-visual-r1';
+const C='atossan-v249-fed-r1';
 const ASSETS=['./','./index.html','./manifest.json','./icon.svg','./icon-192.png','./icon-512.png','./logo-horizontal.webp','./logo-vertical.webp','./logo-apresentacao.webp'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(C);await c.addAll(ASSETS.map(x=>new Request(x,{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('atossan-')&&k!==C)await caches.delete(k);await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==self.location.origin)return;e.respondWith((async()=>{const c=await caches.open(C);try{const res=await fetch(r,{cache:'no-store'});if(res.ok){const key=r.mode==='navigate'?new URL('./index.html',self.registration.scope).href:r;await c.put(key,res.clone()).catch(()=>{});}return res}catch(err){return await c.match(r,{ignoreSearch:true})||(r.mode==='navigate'?await c.match('./index.html'):null)||Response.error()}})())});
+
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.hostname!=='raw.githubusercontent.com'||!u.pathname.startsWith('/yuhonas/free-exercise-db/main/'))return;e.respondWith((async()=>{const c=await caches.open('fed-public-v1');const hit=await c.match(r);if(hit)return hit;const res=await fetch(r);if(res.ok||res.type==='opaque')await c.put(r,res.clone()).catch(()=>{});return res})())});
